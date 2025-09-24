@@ -19,9 +19,9 @@ public class HorrorCharacterApp {
         werewolfVulnerabilities[1] = Vulnerability.SUNLIGHT;
 
 
-        HorrorCharacter basicVampire = new Vampire("Vampire", 50, vampireVulnerabilities);
-        HorrorCharacter basicZombie = new Zombie("Zombie", 20, zombieVulnerabilities);
-        HorrorCharacter basicWerewolf = new Werewolf("Werewolf", 100, werewolfVulnerabilities);
+        HorrorCharacter basicVampire = new Vampire("Dracula", 50, vampireVulnerabilities);
+        HorrorCharacter basicZombie = new Zombie("Mike", 20, zombieVulnerabilities);
+        HorrorCharacter basicWerewolf = new Werewolf("Wolf", 100, werewolfVulnerabilities);
 
         characters.add(basicVampire);
         characters.add(basicZombie);
