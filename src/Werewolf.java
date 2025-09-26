@@ -1,3 +1,10 @@
+/**
+ * Class representing a Werewolf character in a horror-themed game.
+ * Inherits from HorrorCharacter and implements Transformable interface.
+ * The werewolf can transform between human and werewolf forms,
+ * affecting its attack and flee behaviors.
+ */
+
 public class Werewolf extends HorrorCharacter implements Transformable{
     private boolean isTransformed;
 
@@ -50,8 +57,11 @@ public class Werewolf extends HorrorCharacter implements Transformable{
      */
     @Override
     public String toString() {
-        return "Vampire: " +
-                "isTransformed = " + isTransformed + '\n' +
-                super.toString();
+        if (!isTransformed) {
+            return "The werewolf is not transformed! \n" + super.toString();
+        }
+        else {
+            return "The werewolf transformed into a human! \n" + super.toString();
+        }
     }
 }

@@ -1,3 +1,8 @@
+/**
+ * Vampire class representing a vampire character in a horror-themed game.
+ * Inherits from HorrorCharacter and implements Transformable interface.
+ * The vampire can transform into a bat, affecting its attack and flee behaviors.
+ */
 public class Vampire extends HorrorCharacter implements Transformable {
     private boolean isTransformed;
 
@@ -50,8 +55,11 @@ public class Vampire extends HorrorCharacter implements Transformable {
      */
     @Override
     public String toString() {
-        return "Vampire: " +
-                "isTransformed = " + isTransformed + '\n' +
-                super.toString();
+        if (!isTransformed) {
+            return "The vampire is not transformed! \n" + super.toString();
+        }
+        else {
+            return "The vampire transformed into a bat! \n" + super.toString();
+        }
     }
 }

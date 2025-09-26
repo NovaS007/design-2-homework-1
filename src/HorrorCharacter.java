@@ -24,14 +24,12 @@ public abstract class HorrorCharacter {
     /**
      * Abstract method for the character to perform an attack.
      */
-    public void attack(){
-    }
+    public abstract void attack();
 
     /**
      * Abstract method for the character to flee.
      */
-    public void flee(){
-    }
+    public abstract void flee();
 
     /**
      * Getter for the name of the horror character.
@@ -89,10 +87,9 @@ public abstract class HorrorCharacter {
      */
     @Override
     public String toString() {
-        return "HorrorCharacter {" + '\n' +
-                "Name: " + name + '\n' +
-                "Health: " + health + '\n' +
-                "Vulnerabilities" + Arrays.toString(vulnerabilities) + '\n' +
-                "}";
+        return "HorrorCharacter" + '\n' +
+                "Name: " + getName() + '\n' +
+                "Health: " + getHealth() + '\n' +
+                "Vulnerabilities: " + Arrays.toString(getVulnerabilities());
     }
 }

@@ -1,3 +1,9 @@
+/**
+ * Zombie class representing a zombie character in a horror game
+ * Inherits from HorrorCharacter class
+ * Implements attack and flee methods
+ * Overrides toString method
+ */
 public class Zombie extends HorrorCharacter{
 
     /** Constructor for Zombie class
@@ -33,7 +39,7 @@ public class Zombie extends HorrorCharacter{
      */
     @Override
     public String toString() {
-        return "Zombie{" +
+        return "This is a zombie! \n" +
                 super.toString();
     }
 }
