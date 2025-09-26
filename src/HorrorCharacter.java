@@ -1,52 +1,98 @@
 import java.util.Arrays;
 
+/**
+ * Abstract class representing a generic horror character.
+ * Contains common attributes and methods for all horror characters.
+ */
 public abstract class HorrorCharacter {
     private String name;
     private int health;
     private Vulnerability[] vulnerabilities;
 
+    /**
+     * Constructor to initialize a horror character with a name, health, and vulnerabilities.
+     * @param name The name of the horror character.
+     * @param health The health points of the horror character.
+     * @param vulnerabilities An array of vulnerabilities specific to the horror character.
+     */
     public HorrorCharacter(String name, int health, Vulnerability[] vulnerabilities){
         this.name = name;
         this.health = health;
         this.vulnerabilities = vulnerabilities;
     }
 
+    /**
+     * Abstract method for the character to perform an attack.
+     */
     public void attack(){
     }
 
+    /**
+     * Abstract method for the character to flee.
+     */
     public void flee(){
     }
 
+    /**
+     * Getter for the name of the horror character.
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Setter for the name of the horror character.
+     * Ensures the name is not null or empty.
+     * @param name The new name for the horror character.
+     */
     public void setName(String name) {
-        this.name = name;
+        if (name != null && !name.isEmpty())
+            this.name = name;
     }
 
+    /**
+     * Getter for the health of the horror character.
+     */
     public int getHealth() {
         return health;
     }
 
+    /**
+     * Setter for the health of the horror character.
+     * Ensures health is non-negative.
+     * @param health The new health value for the horror character.
+     */
     public void setHealth(int health) {
-        this.health = health;
+        if (health >= 0)
+            this.health = health;
     }
 
+    /**
+     * Getter for the vulnerabilities of the horror character.
+     */
     public Vulnerability[] getVulnerabilities(){
         return vulnerabilities;
     }
 
+    /**
+     * Setter for the vulnerabilities of the horror character.
+     * Ensures the vulnerabilities array is not null.
+     * @param vulnerabilities The new array of vulnerabilities for the horror character.
+     */
     public void setVulnerabilities(Vulnerability[] vulnerabilities) {
-        this.vulnerabilities = vulnerabilities;
+        if (vulnerabilities != null)
+            this.vulnerabilities = vulnerabilities;
     }
 
+    /**
+     * Overridden toString method to provide a string representation of the horror character.
+     */
     @Override
     public String toString() {
-        return "HorrorCharacter{" + '\n' +
+        return "HorrorCharacter {" + '\n' +
                 "Name: " + name + '\n' +
                 "Health: " + health + '\n' +
                 "Vulnerabilities" + Arrays.toString(vulnerabilities) + '\n' +
-                '}';
+                "}";
     }
 }

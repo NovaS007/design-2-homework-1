@@ -1,19 +1,36 @@
 public class Zombie extends HorrorCharacter{
 
+    /** Constructor for Zombie class
+     * @param name Name of the zombie
+     * @param health Health of the zombie
+     * @param vulnerabilities Array of vulnerabilities of the zombie
+     */
     public Zombie(String name, int health, Vulnerability[] vulnerabilities){
         super(name, health, vulnerabilities);
     }
 
+    /**
+     * Attack method for Zombie class
+     * Prints attack message
+     */
     @Override
     public void attack() {
-        System.out.println("The zombie attacks!");
+        System.out.println("The zombie bites!");
     }
 
+    /**
+     * Flee method for Zombie class
+     * Prints flee message
+     */
     @Override
     public void flee() {
-        System.out.println("The zombie flees!");
+        System.out.println("The zombie stumbles away!");
     }
 
+    /**
+     * toString method for Zombie class
+     * Returns a string representation of the zombie
+     */
     @Override
     public String toString() {
         return "Zombie{" +

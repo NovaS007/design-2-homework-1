@@ -2,40 +2,50 @@ import java.util.ArrayList;
 
 public class HorrorCharacterApp {
     public static void main(String[] args) {
+        /** Create a list to hold different horror characters
+         */
         ArrayList<HorrorCharacter> characters = new ArrayList <> ();
 
-        Vulnerability[] vampireVulnerabilities = new Vulnerability[3];
-        vampireVulnerabilities[0] = Vulnerability.GARLIC;
-        vampireVulnerabilities[1] = Vulnerability.FIRE;
-        vampireVulnerabilities[2] = Vulnerability.SUNLIGHT;
+        /** Define vulnerabilities for each type of horror character
+         */
+        Vulnerability[] basicVampireVulnerabilities = {
+                Vulnerability.GARLIC,
+                Vulnerability.FIRE,
+                Vulnerability.SUNLIGHT
+        };
 
+        Vulnerability[] basicZombieVulnerabilities = {
+                Vulnerability.FIRE,
+                Vulnerability.HOLY_WATER
+        };
 
-        Vulnerability[] zombieVulnerabilities = new Vulnerability[2];
-        zombieVulnerabilities[0] = Vulnerability.FIRE;
-        zombieVulnerabilities[1] = Vulnerability.HOLY_WATER;
+        Vulnerability[] basicWerewolfVulnerabilities = {
+                Vulnerability.SILVER,
+                Vulnerability.SUNLIGHT
+        };
 
-        Vulnerability[] werewolfVulnerabilities = new Vulnerability[2];
-        werewolfVulnerabilities[0] = Vulnerability.SILVER;
-        werewolfVulnerabilities[1] = Vulnerability.SUNLIGHT;
-
-
-        HorrorCharacter basicVampire = new Vampire("Dracula", 50, vampireVulnerabilities);
-        HorrorCharacter basicZombie = new Zombie("Mike", 20, zombieVulnerabilities);
-        HorrorCharacter basicWerewolf = new Werewolf("Wolf", 100, werewolfVulnerabilities);
+        /** Create instances of different horror characters with their respective vulnerabilities
+         */
+        HorrorCharacter basicVampire = new Vampire("Vampire", 50, basicVampireVulnerabilities);
+        HorrorCharacter basicZombie = new Zombie("Zombie", 20, basicZombieVulnerabilities);
+        HorrorCharacter basicWerewolf = new Werewolf("Wolf", 100, basicWerewolfVulnerabilities);
 
         characters.add(basicVampire);
         characters.add(basicZombie);
         characters.add(basicWerewolf);
 
+        /** Iterate through each character, display their details, and demonstrate their behaviors
+         */
         for (HorrorCharacter currentCharacter : characters) {
-            currentCharacter.getVulnerabilities();
-            System.out.println(currentCharacter.getHealth());
-            System.out.println(currentCharacter.getName());
+            System.out.println(currentCharacter);
             currentCharacter.attack();
             currentCharacter.flee();
 
+            /** If the character can transform, demonstrate the transformation and its effects
+             */
             if (currentCharacter instanceof Transformable) {
                 ((Transformable) currentCharacter).transform();
+                System.out.println("Transformed!");
                 currentCharacter.attack();
                 currentCharacter.flee();
             }

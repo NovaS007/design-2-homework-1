@@ -1,3 +1,5 @@
 public interface Transformable {
-    public void transform();
+    /** Method to transform the character
+     */
+    void transform();
 }

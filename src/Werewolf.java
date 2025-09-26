@@ -1,37 +1,57 @@
 public class Werewolf extends HorrorCharacter implements Transformable{
     private boolean isTransformed;
 
+    /** Constructor for Werewolf class
+     * @param name Name of the werewolf
+     * @param health Health of the werewolf
+     * @param vulnerabilities Array of vulnerabilities of the werewolf
+     */
     public Werewolf(String name, int health, Vulnerability[] vulnerabilities){
         super(name, health, vulnerabilities);
         isTransformed = false;
     }
 
+    /**
+     * Attack method for Werewolf class
+     * Prints different attack messages based on transformation state
+     */
     @Override
     public void attack() {
         if (!isTransformed)
-            System.out.println("The werewolf attacks!");
+            System.out.println("The werewolf scratches!");
         else
-            System.out.println("The human attacks!");
+            System.out.println("The human punches!");
     }
 
+    /**
+     * Flee method for Werewolf class
+     * Prints different flee messages based on transformation state
+     */
     @Override
     public void flee() {
         if (!isTransformed)
-            System.out.println("The werewolf flees!");
+            System.out.println("The werewolf runs!");
         else
-            System.out.println("The human flees!");
+            System.out.println("The human runs!");
     }
 
+    /**
+     * Transform method for Werewolf class
+     * Toggles the transformation state of the werewolf
+     */
     @Override
     public void transform() {
         isTransformed = !isTransformed;
     }
 
+    /**
+     * toString method for Werewolf class
+     * Returns a string representation of the werewolf including transformation state
+     */
     @Override
     public String toString() {
-        return "Werewolf{" +
-                "isTransformed=" + isTransformed +
-                super.toString() +
-                '}';
+        return "Vampire: " +
+                "isTransformed = " + isTransformed + '\n' +
+                super.toString();
     }
 }
