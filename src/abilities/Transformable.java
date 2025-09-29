@@ -1,3 +1,5 @@
+package abilities;
+
 /** Interface representing a character that can transform
  */
 public interface Transformable {

@@ -1,4 +1,7 @@
+package characters;
+
 import java.util.Arrays;
+import abilities.Vulnerability;
 
 /**
  * Abstract class representing a generic horror character.
@@ -87,7 +90,7 @@ public abstract class HorrorCharacter {
      */
     @Override
     public String toString() {
-        return "HorrorCharacter" + '\n' +
+        return "characters.HorrorCharacter" + '\n' +
                 "Name: " + getName() + '\n' +
                 "Health: " + getHealth() + '\n' +
                 "Vulnerabilities: " + Arrays.toString(getVulnerabilities());

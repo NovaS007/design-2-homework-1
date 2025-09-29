@@ -1,12 +1,15 @@
+package characters;
+import abilities.Vulnerability;
+
 /**
- * Zombie class representing a zombie character in a horror game
- * Inherits from HorrorCharacter class
+ * characters.Zombie class representing a zombie character in a horror game
+ * Inherits from characters.HorrorCharacter class
  * Implements attack and flee methods
  * Overrides toString method
  */
 public class Zombie extends HorrorCharacter{
 
-    /** Constructor for Zombie class
+    /** Constructor for characters.Zombie class
      * @param name Name of the zombie
      * @param health Health of the zombie
      * @param vulnerabilities Array of vulnerabilities of the zombie
@@ -16,7 +19,7 @@ public class Zombie extends HorrorCharacter{
     }
 
     /**
-     * Attack method for Zombie class
+     * Attack method for characters.Zombie class
      * Prints attack message
      */
     @Override
@@ -25,7 +28,7 @@ public class Zombie extends HorrorCharacter{
     }
 
     /**
-     * Flee method for Zombie class
+     * Flee method for characters.Zombie class
      * Prints flee message
      */
     @Override
@@ -34,7 +37,7 @@ public class Zombie extends HorrorCharacter{
     }
 
     /**
-     * toString method for Zombie class
+     * toString method for characters.Zombie class
      * Returns a string representation of the zombie
      */
     @Override

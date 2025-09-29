@@ -1,14 +1,18 @@
+package characters;
+import abilities.Transformable;
+import abilities.Vulnerability;
+
 /**
- * Class representing a Werewolf character in a horror-themed game.
- * Inherits from HorrorCharacter and implements Transformable interface.
+ * Class representing a characters.Werewolf character in a horror-themed game.
+ * Inherits from characters.HorrorCharacter and implements abilities.Transformable interface.
  * The werewolf can transform between human and werewolf forms,
  * affecting its attack and flee behaviors.
  */
 
-public class Werewolf extends HorrorCharacter implements Transformable{
+public class Werewolf extends HorrorCharacter implements Transformable {
     private boolean isTransformed;
 
-    /** Constructor for Werewolf class
+    /** Constructor for characters.Werewolf class
      * @param name Name of the werewolf
      * @param health Health of the werewolf
      * @param vulnerabilities Array of vulnerabilities of the werewolf
@@ -19,7 +23,7 @@ public class Werewolf extends HorrorCharacter implements Transformable{
     }
 
     /**
-     * Attack method for Werewolf class
+     * Attack method for characters.Werewolf class
      * Prints different attack messages based on transformation state
      */
     @Override
@@ -31,7 +35,7 @@ public class Werewolf extends HorrorCharacter implements Transformable{
     }
 
     /**
-     * Flee method for Werewolf class
+     * Flee method for characters.Werewolf class
      * Prints different flee messages based on transformation state
      */
     @Override
@@ -43,7 +47,7 @@ public class Werewolf extends HorrorCharacter implements Transformable{
     }
 
     /**
-     * Transform method for Werewolf class
+     * Transform method for characters.Werewolf class
      * Toggles the transformation state of the werewolf
      */
     @Override
@@ -52,7 +56,7 @@ public class Werewolf extends HorrorCharacter implements Transformable{
     }
 
     /**
-     * toString method for Werewolf class
+     * toString method for characters.Werewolf class
      * Returns a string representation of the werewolf including transformation state
      */
     @Override

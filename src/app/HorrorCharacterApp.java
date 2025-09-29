@@ -1,15 +1,20 @@
+package app;
+
+import abilities.Transformable;
+import abilities.Vulnerability;
+import characters.HorrorCharacter;
+import characters.Vampire;
+import characters.Werewolf;
+import characters.Zombie;
+
 import java.util.ArrayList;
 
-/** Application class to demonstrate the functionality of different horror characters.
- */
+/** Application class to demonstrate the functionality of different horror characters.*/
 public class HorrorCharacterApp {
     public static void main(String[] args) {
-        /** Create a list to hold different horror characters
-         */
+
         ArrayList<HorrorCharacter> characters = new ArrayList <> ();
 
-        /** Define vulnerabilities for each type of horror character
-         */
         Vulnerability[] basicVampireVulnerabilities = {
                 Vulnerability.GARLIC,
                 Vulnerability.FIRE,
@@ -26,26 +31,23 @@ public class HorrorCharacterApp {
                 Vulnerability.SUNLIGHT
         };
 
-        /** Create instances of different horror characters with their respective vulnerabilities
-         */
-        HorrorCharacter basicVampire = new Vampire("Vampire", 50, basicVampireVulnerabilities);
+
+        HorrorCharacter basicVampire = new Vampire("characters.Vampire", 50, basicVampireVulnerabilities);
         HorrorCharacter basicWerewolf = new Werewolf("Wolf", 100, basicWerewolfVulnerabilities);
-        HorrorCharacter basicZombie = new Zombie("Zombie", 20, basicZombieVulnerabilities);
+        HorrorCharacter basicZombie = new Zombie("characters.Zombie", 20, basicZombieVulnerabilities);
 
         characters.add(basicVampire);
         characters.add(basicWerewolf);
         characters.add(basicZombie);
 
-        /** Iterate through each character, display their details, and demonstrate their behaviors
-         */
+
         for (HorrorCharacter currentCharacter : characters) {
             System.out.println(currentCharacter);
             currentCharacter.attack();
             currentCharacter.flee();
             System.out.println("---");
 
-            /** If the character can transform, demonstrate the transformation and its effects
-             */
+
             if (currentCharacter instanceof Transformable) {
                 ((Transformable) currentCharacter).transform();
 

@@ -1,12 +1,15 @@
+package characters;
+import abilities.Transformable;
+import abilities.Vulnerability;
 /**
- * Vampire class representing a vampire character in a horror-themed game.
- * Inherits from HorrorCharacter and implements Transformable interface.
+ * characters.Vampire class representing a vampire character in a horror-themed game.
+ * Inherits from characters.HorrorCharacter and implements abilities.Transformable interface.
  * The vampire can transform into a bat, affecting its attack and flee behaviors.
  */
 public class Vampire extends HorrorCharacter implements Transformable {
     private boolean isTransformed;
 
-    /** Constructor for Vampire class
+    /** Constructor for characters.Vampire class
      * @param name Name of the vampire
      * @param health Health of the vampire
      * @param vulnerabilities Array of vulnerabilities of the vampire
@@ -17,7 +20,7 @@ public class Vampire extends HorrorCharacter implements Transformable {
     }
 
     /**
-     * Attack method for Vampire class
+     * Attack method for characters.Vampire class
      * Prints different attack messages based on transformation state
      */
     @Override
@@ -29,7 +32,7 @@ public class Vampire extends HorrorCharacter implements Transformable {
     }
 
     /**
-     * Flee method for Vampire class
+     * Flee method for characters.Vampire class
      * Prints different flee messages based on transformation state
      */
     @Override
@@ -41,7 +44,7 @@ public class Vampire extends HorrorCharacter implements Transformable {
     }
 
     /**
-     * Transform method for Vampire class
+     * Transform method for characters.Vampire class
      * Toggles the transformation state of the vampire
      */
     @Override
@@ -50,7 +53,7 @@ public class Vampire extends HorrorCharacter implements Transformable {
     }
 
     /**
-     * toString method for Vampire class
+     * toString method for characters.Vampire class
      * Returns a string representation of the vampire including transformation state
      */
     @Override
