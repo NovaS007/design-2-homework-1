@@ -1,6 +1,8 @@
 package characters;
 import abilities.Vulnerability;
 
+import java.util.List;
+
 /**
  * characters.Zombie class representing a zombie character in a horror game
  * Inherits from characters.HorrorCharacter class
@@ -14,7 +16,7 @@ public class Zombie extends HorrorCharacter{
      * @param health Health of the zombie
      * @param vulnerabilities Array of vulnerabilities of the zombie
      */
-    public Zombie(String name, int health, Vulnerability[] vulnerabilities){
+    public Zombie(String name, int health, List<Vulnerability> vulnerabilities){
         super(name, health, vulnerabilities);
     }
 
@@ -23,7 +25,7 @@ public class Zombie extends HorrorCharacter{
      * Prints attack message
      */
     @Override
-    public void attack() {
+    public void attack(HorrorCharacter target) {
         System.out.println("The zombie bites!");
     }
 

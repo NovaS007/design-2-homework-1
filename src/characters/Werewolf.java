@@ -2,6 +2,8 @@ package characters;
 import abilities.Transformable;
 import abilities.Vulnerability;
 
+import java.util.List;
+
 /**
  * Class representing a characters.Werewolf character in a horror-themed game.
  * Inherits from characters.HorrorCharacter and implements abilities.Transformable interface.
@@ -17,7 +19,7 @@ public class Werewolf extends HorrorCharacter implements Transformable {
      * @param health Health of the werewolf
      * @param vulnerabilities Array of vulnerabilities of the werewolf
      */
-    public Werewolf(String name, int health, Vulnerability[] vulnerabilities){
+    public Werewolf(String name, int health, List<Vulnerability> vulnerabilities){
         super(name, health, vulnerabilities);
         isTransformed = false;
     }
@@ -27,7 +29,7 @@ public class Werewolf extends HorrorCharacter implements Transformable {
      * Prints different attack messages based on transformation state
      */
     @Override
-    public void attack() {
+    public void attack(HorrorCharacter target) {
         if (!isTransformed)
             System.out.println("The werewolf scratches!");
         else

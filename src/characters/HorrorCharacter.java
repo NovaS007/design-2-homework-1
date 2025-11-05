@@ -1,6 +1,6 @@
 package characters;
 
-import java.util.Arrays;
+import java.util.List;
 import abilities.Vulnerability;
 
 /**
@@ -10,15 +10,15 @@ import abilities.Vulnerability;
 public abstract class HorrorCharacter {
     private String name;
     private int health;
-    private Vulnerability[] vulnerabilities;
+    private List<Vulnerability> vulnerabilities;
 
     /**
      * Constructor to initialize a horror character with a name, health, and vulnerabilities.
      * @param name The name of the horror character.
      * @param health The health points of the horror character.
-     * @param vulnerabilities An array of vulnerabilities specific to the horror character.
+     * @param vulnerabilities A list of vulnerabilities specific to the horror character.
      */
-    public HorrorCharacter(String name, int health, Vulnerability[] vulnerabilities){
+    public HorrorCharacter(String name, int health, List<Vulnerability> vulnerabilities){
         this.name = name;
         this.health = health;
         this.vulnerabilities = vulnerabilities;
@@ -27,7 +27,7 @@ public abstract class HorrorCharacter {
     /**
      * Abstract method for the character to perform an attack.
      */
-    public abstract void attack();
+    public abstract void attack(HorrorCharacter target);
 
     /**
      * Abstract method for the character to flee.
@@ -71,16 +71,16 @@ public abstract class HorrorCharacter {
     /**
      * Getter for the vulnerabilities of the horror character.
      */
-    public Vulnerability[] getVulnerabilities(){
+    public List<Vulnerability> getVulnerabilities(){
         return vulnerabilities;
     }
 
     /**
      * Setter for the vulnerabilities of the horror character.
      * Ensures the vulnerabilities array is not null.
-     * @param vulnerabilities The new array of vulnerabilities for the horror character.
+     * @param vulnerabilities The new list of vulnerabilities for the horror character.
      */
-    public void setVulnerabilities(Vulnerability[] vulnerabilities) {
+    public void setVulnerabilities(List<Vulnerability> vulnerabilities) {
         if (vulnerabilities != null)
             this.vulnerabilities = vulnerabilities;
     }
@@ -93,6 +93,6 @@ public abstract class HorrorCharacter {
         return "characters.HorrorCharacter" + '\n' +
                 "Name: " + getName() + '\n' +
                 "Health: " + getHealth() + '\n' +
-                "Vulnerabilities: " + Arrays.toString(getVulnerabilities());
+                "Vulnerabilities: " + getVulnerabilities();
     }
 }

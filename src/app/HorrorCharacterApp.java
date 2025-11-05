@@ -6,8 +6,8 @@ import characters.HorrorCharacter;
 import characters.Vampire;
 import characters.Werewolf;
 import characters.Zombie;
-
 import java.util.ArrayList;
+import java.util.List;
 
 /** Application class to demonstrate the functionality of different horror characters.*/
 public class HorrorCharacterApp {
@@ -15,26 +15,23 @@ public class HorrorCharacterApp {
 
         ArrayList<HorrorCharacter> characters = new ArrayList <> ();
 
-        Vulnerability[] basicVampireVulnerabilities = {
-                Vulnerability.GARLIC,
-                Vulnerability.FIRE,
-                Vulnerability.SUNLIGHT
-        };
+        List<Vulnerability> basicVampireVulnerabilities = new ArrayList<>();
+        basicVampireVulnerabilities.add(Vulnerability.GARLIC);
+        basicVampireVulnerabilities.add(Vulnerability.FIRE);
+        basicVampireVulnerabilities.add(Vulnerability.SUNLIGHT);
 
-        Vulnerability[] basicZombieVulnerabilities = {
-                Vulnerability.FIRE,
-                Vulnerability.HOLY_WATER
-        };
+        List<Vulnerability> basicZombieVulnerabilities = new ArrayList<>();
+        basicZombieVulnerabilities.add(Vulnerability.FIRE);
+        basicZombieVulnerabilities.add(Vulnerability.HOLY_WATER);
 
-        Vulnerability[] basicWerewolfVulnerabilities = {
-                Vulnerability.SILVER,
-                Vulnerability.SUNLIGHT
-        };
+        List<Vulnerability> basicWerewolfVulnerabilities = new ArrayList<>();
+        basicWerewolfVulnerabilities.add(Vulnerability.SILVER);
+        basicWerewolfVulnerabilities.add(Vulnerability.SUNLIGHT);
 
 
-        HorrorCharacter basicVampire = new Vampire("characters.Vampire", 50, basicVampireVulnerabilities);
+        HorrorCharacter basicVampire = new Vampire("Vampire", 50, basicVampireVulnerabilities);
         HorrorCharacter basicWerewolf = new Werewolf("Wolf", 100, basicWerewolfVulnerabilities);
-        HorrorCharacter basicZombie = new Zombie("characters.Zombie", 20, basicZombieVulnerabilities);
+        HorrorCharacter basicZombie = new Zombie("Zombie", 20, basicZombieVulnerabilities);
 
         characters.add(basicVampire);
         characters.add(basicWerewolf);
@@ -43,7 +40,7 @@ public class HorrorCharacterApp {
 
         for (HorrorCharacter currentCharacter : characters) {
             System.out.println(currentCharacter);
-            currentCharacter.attack();
+            currentCharacter.attack(currentCharacter);
             currentCharacter.flee();
             System.out.println("---");
 
@@ -62,7 +59,7 @@ public class HorrorCharacterApp {
                 }
 
                 System.out.println(currentCharacter);
-                currentCharacter.attack();
+                currentCharacter.attack(currentCharacter);
                 currentCharacter.flee();
                 System.out.println("---");
             }

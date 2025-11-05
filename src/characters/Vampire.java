@@ -1,6 +1,9 @@
 package characters;
+
 import abilities.Transformable;
 import abilities.Vulnerability;
+import java.util.List;
+
 /**
  * characters.Vampire class representing a vampire character in a horror-themed game.
  * Inherits from characters.HorrorCharacter and implements abilities.Transformable interface.
@@ -12,9 +15,9 @@ public class Vampire extends HorrorCharacter implements Transformable {
     /** Constructor for characters.Vampire class
      * @param name Name of the vampire
      * @param health Health of the vampire
-     * @param vulnerabilities Array of vulnerabilities of the vampire
+     * @param vulnerabilities List of vulnerabilities of the vampire
      */
-    public Vampire(String name, int health, Vulnerability[] vulnerabilities){
+    public Vampire(String name, int health, List<Vulnerability> vulnerabilities){
         super(name, health, vulnerabilities);
         isTransformed = false;
     }
@@ -24,7 +27,7 @@ public class Vampire extends HorrorCharacter implements Transformable {
      * Prints different attack messages based on transformation state
      */
     @Override
-    public void attack(){
+    public void attack(HorrorCharacter target) {
         if(!isTransformed)
             System.out.println("The vampire bites!");
         else
